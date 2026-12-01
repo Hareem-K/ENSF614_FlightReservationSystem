@@ -8,9 +8,33 @@ include(CTest)
 
 find_package(SQLite3 3.37 REQUIRED)
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
-file(READ "${CMAKE_CURRENT_SOURCE_DIR}/database/schema.sql" FRS_SCHEMA_SQL)
-file(READ "${CMAKE_CURRENT_SOURCE_DIR}/database/seed.sql" FRS_SEED_SQL)
-configure_file(resources/EmbeddedSql.h.in generated/EmbeddedSql.h @ONLY)
+# MSVC C2026: adjacent literals are concatenated into one oversized literal.
+# Append independent small literals to a std::string at runtime instead.
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
+set(FRS_EMBEDDED_HEADER "${CMAKE_CURRENT_BINARY_DIR}/generated/EmbeddedSql.h")
+file(WRITE "${FRS_EMBEDDED_HEADER}" "#pragma once\n#include <string>\nnamespace frs::embedded {\n")
+function(frs_embed_sql identifier source_path)
+    file(READ "${source_path}" sql_text)
+    string(LENGTH "${sql_text}" original_length)
+    set(remaining "${original_length}")
+    file(APPEND "${FRS_EMBEDDED_HEADER}" "inline const std::string ${identifier} = [] {\n  std::string result;\n  result.reserve(${original_length});\n")
+    while(remaining GREATER 0)
+        if(remaining GREATER 2048)
+            set(chunk_length 2048)
+        else()
+            set(chunk_length "${remaining}")
+        endif()
+        string(SUBSTRING "${sql_text}" 0 "${chunk_length}" sql_chunk)
+        # Each += is its own compiler literal: never combine them implicitly.
+        file(APPEND "${FRS_EMBEDDED_HEADER}" "  result += R\"FRS_SQL(${sql_chunk})FRS_SQL\";\n")
+        string(SUBSTRING "${sql_text}" "${chunk_length}" -1 sql_text)
+        string(LENGTH "${sql_text}" remaining)
+    endwhile()
+    file(APPEND "${FRS_EMBEDDED_HEADER}" "  return result;\n}();\n")
+endfunction()
+frs_embed_sql(schema "${CMAKE_CURRENT_SOURCE_DIR}/database/schema.sql")
+frs_embed_sql(seed "${CMAKE_CURRENT_SOURCE_DIR}/database/seed.sql")
+file(APPEND "${FRS_EMBEDDED_HEADER}" "}\n")
 add_library(frs_core
     src/domain/Models.cpp
     src/infrastructure/Database.cpp
