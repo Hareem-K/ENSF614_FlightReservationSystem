@@ -1,0 +1,4 @@
+ENSF 614 Flight Reservation System
+Database and class model release: 1.0
+SQLite schema user_version: 1
+Release date: 2026-12-01

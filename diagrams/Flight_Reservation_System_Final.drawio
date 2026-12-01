@@ -1,0 +1,1060 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17" compressed="false">
+  <diagram id="flight-model-1" name="01 Domain model">
+    <mxGraphModel dx="2200" dy="1550" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1550" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page_header" value="Flight Reservation System | Domain class diagram&lt;br&gt;&lt;span style=&quot;font-size:16px;font-weight:normal;color:#DCE7EF&quot;&gt;ENSF 614 | Final v1.0 | Aligned with database/schema.sql and docs/SCHEMA_MAPPING.md&lt;/span&gt;" style="rounded=0;html=1;fillColor=#172D42;strokeColor=none;fontColor=#FFFFFF;fontSize=30;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=44;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="2200" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="150" width="400" height="244.10000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="user_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;font-style:italic;&quot;&gt;User {abstract}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="user">
+          <mxGeometry x="0" y="0" width="400" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="user_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- userId: int&lt;br&gt;- name: String&lt;br&gt;- email: String&lt;br&gt;- passwordHash: String&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="user">
+          <mxGeometry x="0" y="61" width="400" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="user_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ getRole(): String {abstract}&lt;br&gt;+ updateDetails(name: String, email:&lt;br&gt;&amp;nbsp;&amp;nbsp;String): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="user">
+          <mxGeometry x="0" y="163.2" width="400" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="465" width="280" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Customer&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="customer">
+          <mxGeometry x="0" y="0" width="280" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ getRole(): String&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="customer">
+          <mxGeometry x="0" y="61" width="280" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="465" width="280" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;FlightAgent&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="agent">
+          <mxGeometry x="0" y="0" width="280" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ getRole(): String&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="agent">
+          <mxGeometry x="0" y="61" width="280" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="465" width="280" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Admin&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="admin">
+          <mxGeometry x="0" y="0" width="280" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ getRole(): String&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="admin">
+          <mxGeometry x="0" y="61" width="280" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="705" width="400" height="286.7" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Reservation&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="reservation">
+          <mxGeometry x="0" y="0" width="400" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- reservationId: int&lt;br&gt;- bookedAt: DateTime&lt;br&gt;- status: ReservationStatus&lt;br&gt;- totalAmount: Decimal&lt;br&gt;- seatNumber: String&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="reservation">
+          <mxGeometry x="0" y="61" width="400" height="123.5" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ confirm(): void&lt;br&gt;+ cancel(): void&lt;br&gt;+ changeFlightAndSeat(flight: Flight,&lt;br&gt;&amp;nbsp;&amp;nbsp;seat: String, newTotal: Decimal): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="reservation">
+          <mxGeometry x="0" y="184.5" width="400" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="flight" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="705" width="410" height="329.3" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Flight&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="flight">
+          <mxGeometry x="0" y="0" width="410" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- flightId: int&lt;br&gt;- flightNumber: String&lt;br&gt;- airline: String&lt;br&gt;- departureDateTime: DateTime&lt;br&gt;- arrivalDateTime: DateTime&lt;br&gt;- price: Decimal&lt;br&gt;- status: FlightStatus&lt;br&gt;/ availableSeats: int&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="flight">
+          <mxGeometry x="0" y="61" width="410" height="187.4" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ isSeatAvailable(seat: String): boolean&lt;br&gt;+ changeSchedule(departure: DateTime,&lt;br&gt;&amp;nbsp;&amp;nbsp;arrival: DateTime): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="flight">
+          <mxGeometry x="0" y="248.4" width="410" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="aircraft" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="705" width="400" height="163.2" as="geometry" />
+        </mxCell>
+        <mxCell id="aircraft_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Aircraft&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="aircraft">
+          <mxGeometry x="0" y="0" width="400" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="aircraft_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- aircraftId: int&lt;br&gt;- model: String&lt;br&gt;- capacity: int&lt;br&gt;- registrationNumber: String&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="aircraft">
+          <mxGeometry x="0" y="61" width="400" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="route" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="1130" width="400" height="180.2" as="geometry" />
+        </mxCell>
+        <mxCell id="route_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Route&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="route">
+          <mxGeometry x="0" y="0" width="400" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="route_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- routeId: int&lt;br&gt;- distanceKm: double&lt;br&gt;- estimatedDurationMinutes: int&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="route">
+          <mxGeometry x="0" y="61" width="400" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="route_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;{origin != destination}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="route">
+          <mxGeometry x="0" y="141.9" width="400" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="airport" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1730" y="1130" width="400" height="184.5" as="geometry" />
+        </mxCell>
+        <mxCell id="airport_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Airport&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="airport">
+          <mxGeometry x="0" y="0" width="400" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="airport_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- airportId: int&lt;br&gt;- airportCode: String&lt;br&gt;- airportName: String&lt;br&gt;- city: String&lt;br&gt;- country: String&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="airport">
+          <mxGeometry x="0" y="61" width="400" height="123.5" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1130" width="400" height="308.0" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Payment&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="payment">
+          <mxGeometry x="0" y="0" width="400" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- paymentId: int&lt;br&gt;- paymentDate: DateTime [0..1]&lt;br&gt;- amount: Decimal&lt;br&gt;- paymentMethod: String&lt;br&gt;- status: PaymentStatus&lt;br&gt;- transactionReference: String [0..1]&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="payment">
+          <mxGeometry x="0" y="61" width="400" height="144.8" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ beginRetry(amount: Decimal): void&lt;br&gt;+ markSuccessful(reference: String):&lt;br&gt;&amp;nbsp;&amp;nbsp;void&lt;br&gt;+ markFailed(): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="payment">
+          <mxGeometry x="0" y="205.8" width="400" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1710" y="150" width="420" height="244.10000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Promotion&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="promotion">
+          <mxGeometry x="0" y="0" width="420" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- promotionId: int&lt;br&gt;- title: String&lt;br&gt;- description: String&lt;br&gt;- discountPercentage: Decimal&lt;br&gt;- startDate: Date&lt;br&gt;- endDate: Date&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="promotion">
+          <mxGeometry x="0" y="61" width="420" height="144.8" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ isActive(onDate: Date): boolean&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="promotion">
+          <mxGeometry x="0" y="205.8" width="420" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_promotion" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="465" width="440" height="180.2" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_promotion_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;CustomerPromotion&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="customer_promotion">
+          <mxGeometry x="0" y="0" width="440" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_promotion_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- customerPromotionId: int&lt;br&gt;- displayMonth: YearMonth&lt;br&gt;- shownAt: DateTime&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="customer_promotion">
+          <mxGeometry x="0" y="61" width="440" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_promotion_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;{unique(customer, displayMonth)}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="customer_promotion">
+          <mxGeometry x="0" y="141.9" width="440" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="res_status" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="1250" width="280" height="141.9" as="geometry" />
+        </mxCell>
+        <mxCell id="res_status_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;ReservationStatus&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F4F6F8;strokeColor=#6D7C87;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="res_status">
+          <mxGeometry x="0" y="0" width="280" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="res_status_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;PENDING&lt;br&gt;CONFIRMED&lt;br&gt;CANCELLED&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#6D7C87;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="res_status">
+          <mxGeometry x="0" y="61" width="280" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="pay_status" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="865" y="1250" width="280" height="141.9" as="geometry" />
+        </mxCell>
+        <mxCell id="pay_status_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;PaymentStatus&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F4F6F8;strokeColor=#6D7C87;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="pay_status">
+          <mxGeometry x="0" y="0" width="280" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="pay_status_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;PENDING&lt;br&gt;SUCCESSFUL&lt;br&gt;FAILED&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#6D7C87;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="pay_status">
+          <mxGeometry x="0" y="61" width="280" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_status" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1745" y="735" width="360" height="184.5" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_status_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;FlightStatus&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F4F6F8;strokeColor=#6D7C87;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="flight_status">
+          <mxGeometry x="0" y="0" width="360" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_status_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;SCHEDULED&lt;br&gt;DEPARTED&lt;br&gt;COMPLETED&lt;br&gt;CANCELLED&lt;br&gt;ARCHIVED&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#6D7C87;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="flight_status">
+          <mxGeometry x="0" y="61" width="360" height="123.5" as="geometry" />
+        </mxCell>
+        <mxCell id="domain_assumptions" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Documented model assumptions&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;One registered customer, one dated flight and one numbered seat per&lt;br&gt;  reservation.&lt;br&gt;Seat labels: &amp;quot;1&amp;quot; through capacity; PENDING and CONFIRMED allocate&lt;br&gt;  seats.&lt;br&gt;One optional mutable payment; success confirms the reservation.&lt;br&gt;One promotion display per customer and UTC calendar month.&lt;br&gt;User subclasses share users(role); this model has no guest profiles.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="150" width="610" height="268" as="geometry" />
+        </mxCell>
+        <mxCell id="capacity_note" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Availability and history&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;/ availableSeats = capacity minus active reservation rows; active flight/seat pairs are unique.&lt;br&gt;UTC timestamps; CAD Decimal amounts map to integer cents; Decimal percentages map to basis points.&lt;br&gt;Reservation, payment and monthly-display records preserve history.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="955" width="920" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="inherit_customer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.16;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="customer" target="user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210.0" y="425" />
+              <mxPoint x="464.0" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inherit_agent" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="agent" target="user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540.0" y="425" />
+              <mxPoint x="600.0" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inherit_admin" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.84;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="admin" target="user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870.0" y="425" />
+              <mxPoint x="736.0" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_reservation" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=0.3;exitY=1;entryX=0.21;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="customer" target="reservation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_reservation_label_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="customer_reservation">
+          <mxGeometry x="-0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="-20" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_reservation_label_1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="customer_reservation">
+          <mxGeometry x="0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="-27" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_reservation_label_2" value="owns" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="customer_reservation">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="42" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reservation_flight" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.34;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="reservation" target="flight">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="555" y="819.6800000000001" />
+              <mxPoint x="555" y="816.962" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reservation_flight_label_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="reservation_flight">
+          <mxGeometry x="-0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reservation_flight_label_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="reservation_flight">
+          <mxGeometry x="0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reservation_flight_label_2" value="flight" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="reservation_flight">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flight_aircraft" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=1;exitY=0.23;entryX=0;entryY=0.46;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="flight" target="aircraft">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="780.739" />
+              <mxPoint x="1130" y="780.072" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flight_aircraft_label_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="flight_aircraft">
+          <mxGeometry x="-0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flight_aircraft_label_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="flight_aircraft">
+          <mxGeometry x="0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flight_aircraft_label_2" value="aircraft" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="flight_aircraft">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flight_route" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0;entryY=0.3;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="flight" target="route">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="1190" />
+              <mxPoint x="1180" y="1190" />
+              <mxPoint x="1180" y="1184.06" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flight_route_label_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="flight_route">
+          <mxGeometry x="-0.86" y="0" relative="1" as="geometry">
+            <mxPoint x="28" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flight_route_label_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="flight_route">
+          <mxGeometry x="0.9" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flight_route_label_2" value="route" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="flight_route">
+          <mxGeometry x="0.15" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="origin" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=1;exitY=0.26;entryX=0;entryY=0.24;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="route" target="airport">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1670" y="1176.852" />
+              <mxPoint x="1670" y="1174.28" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="origin_label_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="origin">
+          <mxGeometry x="-0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="origin_label_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="origin">
+          <mxGeometry x="0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="origin_label_2" value="origin" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="origin">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="destination" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=1;exitY=0.78;entryX=0;entryY=0.75;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="route" target="airport">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1670" y="1270.556" />
+              <mxPoint x="1670" y="1268.375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="destination_label_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="destination">
+          <mxGeometry x="-0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="destination_label_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="destination">
+          <mxGeometry x="0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="destination_label_2" value="destination" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="destination">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reservation_payment" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="reservation" target="payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_payment_label_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="reservation_payment">
+          <mxGeometry x="-0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="-20" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reservation_payment_label_1" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="reservation_payment">
+          <mxGeometry x="0.78" y="0" relative="1" as="geometry">
+            <mxPoint x="-27" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reservation_payment_label_2" value="payment" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="reservation_payment">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="56" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_monthly" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=0.8;exitY=1;entryX=0.2;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="customer" target="customer_promotion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="294" y="663" />
+              <mxPoint x="1278" y="663" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_monthly_label_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="customer_monthly">
+          <mxGeometry x="-0.91" y="0" relative="1" as="geometry">
+            <mxPoint x="20" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_monthly_label_1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="customer_monthly">
+          <mxGeometry x="0.92" y="0" relative="1" as="geometry">
+            <mxPoint x="32" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_monthly_label_2" value="monthly display history" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="customer_monthly">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="promotion_monthly" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=0;dashPattern=8 5;endArrow=none;endFill=0;endSize=14;startArrow=none;exitX=0.72;exitY=0;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="customer_promotion" target="promotion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1506.8" y="432" />
+              <mxPoint x="1920" y="432" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="promotion_monthly_label_0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="promotion_monthly">
+          <mxGeometry x="-0.92" y="0" relative="1" as="geometry">
+            <mxPoint x="-34" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="promotion_monthly_label_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=16;" vertex="1" connectable="0" parent="promotion_monthly">
+          <mxGeometry x="0.92" y="0" relative="1" as="geometry">
+            <mxPoint x="20" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="promotion_monthly_label_2" value="selected promotion" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="promotion_monthly">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text_0" value="1 exactly one     0..1 optional     0..* zero or more     Hollow triangle: inheritance     / derived attribute" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#52687A;fontSize=16;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1456" width="828.921875" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ENSF 614 Term Project | Based on the supplied brief, pp. 1-4 | 1 / 4" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#52687A;fontSize=13;align=left;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1512" width="2110" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flight-model-2" name="02 Customer workflows">
+    <mxGraphModel dx="2200" dy="1550" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1550" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page_header" value="Flight Reservation System | Customer workflows&lt;br&gt;&lt;span style=&quot;font-size:16px;font-weight:normal;color:#DCE7EF&quot;&gt;Final v1.0 | Boundary/control operations | Repository fields reference the interfaces on page 4&lt;/span&gt;" style="rounded=0;html=1;fillColor=#172D42;strokeColor=none;fontColor=#FFFFFF;fontSize=30;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=44;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="2200" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="login_view" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="190" width="460" height="120.6" as="geometry" />
+        </mxCell>
+        <mxCell id="login_view_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;LoginView&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F0ECFA;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="login_view">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="login_view_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ readCredentials(): void&lt;br&gt;+ showLoginResult(user: User [0..1]): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="login_view">
+          <mxGeometry x="0" y="61" width="460" height="59.6" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_search_view" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="595" y="190" width="460" height="163.2" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_search_view_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;FlightSearchView&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F0ECFA;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="flight_search_view">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_search_view_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ displayFlights(flights: List&amp;lt;Flight&amp;gt;): void&lt;br&gt;+ displayFlightDetails(flight: Flight): void&lt;br&gt;+ displaySchedules(flights: List&amp;lt;Flight&amp;gt;):&lt;br&gt;&amp;nbsp;&amp;nbsp;void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="flight_search_view">
+          <mxGeometry x="0" y="61" width="460" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="booking_view" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="190" width="220" height="141.9" as="geometry" />
+        </mxCell>
+        <mxCell id="booking_view_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;BookingView&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F0ECFA;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="booking_view">
+          <mxGeometry x="0" y="0" width="220" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="booking_view_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:14.3px;line-height:21.3px&quot;&gt;+ readBookingInput():&lt;br&gt;&amp;nbsp;&amp;nbsp;void&lt;br&gt;+ showResult(): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="booking_view">
+          <mxGeometry x="0" y="61" width="220" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_view" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="190" width="220" height="141.9" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_view_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;ReservationView&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F0ECFA;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="reservation_view">
+          <mxGeometry x="0" y="0" width="220" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_view_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:14.3px;line-height:21.3px&quot;&gt;+ showHistory(): void&lt;br&gt;+ showConfirmation(&lt;br&gt;&amp;nbsp;&amp;nbsp;text: String): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="reservation_view">
+          <mxGeometry x="0" y="61" width="220" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_view" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="190" width="460" height="120.6" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_view_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;PaymentView&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F0ECFA;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="payment_view">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_view_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ readPaymentMethod(): String&lt;br&gt;+ showPaymentResult(payment: Payment): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="payment_view">
+          <mxGeometry x="0" y="61" width="460" height="59.6" as="geometry" />
+        </mxCell>
+        <mxCell id="login_ctrl" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="445" width="460" height="201.5" as="geometry" />
+        </mxCell>
+        <mxCell id="login_ctrl_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;LoginController&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E6F4EF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="login_ctrl">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="login_ctrl_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- userRepo: UserRepository&lt;br&gt;- activeUser: User [0..1]&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="login_ctrl">
+          <mxGeometry x="0" y="61" width="460" height="59.6" as="geometry" />
+        </mxCell>
+        <mxCell id="login_ctrl_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ login(email: String, password: String): User&lt;br&gt;&amp;nbsp;&amp;nbsp;[0..1]&lt;br&gt;+ logout(): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="login_ctrl">
+          <mxGeometry x="0" y="120.6" width="460" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="search_ctrl" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="595" y="445" width="460" height="222.8" as="geometry" />
+        </mxCell>
+        <mxCell id="search_ctrl_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;FlightSearchController&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E6F4EF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="search_ctrl">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="search_ctrl_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- flightRepo: FlightRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="search_ctrl">
+          <mxGeometry x="0" y="61" width="460" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="search_ctrl_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ searchFlights(originCode: String,&lt;br&gt;&amp;nbsp;&amp;nbsp;destinationCode: String, date: Date, airline:&lt;br&gt;&amp;nbsp;&amp;nbsp;String): List&amp;lt;Flight&amp;gt;&lt;br&gt;+ viewFlightDetails(flightId: int): Flight&lt;br&gt;+ viewSchedules(date: Date): List&amp;lt;Flight&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="search_ctrl">
+          <mxGeometry x="0" y="99.3" width="460" height="123.5" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_ctrl" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="445" width="460" height="393.2" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_ctrl_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;ReservationManagementController&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E6F4EF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="reservation_ctrl">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_ctrl_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- userRepo: UserRepository&lt;br&gt;- flightRepo: FlightRepository&lt;br&gt;- reservationRepo: ReservationRepository&lt;br&gt;- currentUser: User&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="reservation_ctrl">
+          <mxGeometry x="0" y="61" width="460" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_ctrl_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ createReservation(customerId: int, flightId:&lt;br&gt;&amp;nbsp;&amp;nbsp;int, seatNumber: String): Reservation&lt;br&gt;+ modifyReservation(reservationId: int,&lt;br&gt;&amp;nbsp;&amp;nbsp;newFlightId: int, newSeatNumber: String):&lt;br&gt;&amp;nbsp;&amp;nbsp;Reservation&lt;br&gt;+ cancelReservation(reservationId: int): void&lt;br&gt;+ getBookingHistory(customerId: int):&lt;br&gt;&amp;nbsp;&amp;nbsp;List&amp;lt;Reservation&amp;gt;&lt;br&gt;+ generateConfirmation(reservationId: int):&lt;br&gt;&amp;nbsp;&amp;nbsp;String&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="reservation_ctrl">
+          <mxGeometry x="0" y="163.2" width="460" height="230.0" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_ctrl" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="445" width="460" height="244.10000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_ctrl_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;PaymentController&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E6F4EF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="payment_ctrl">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_ctrl_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- paymentRepo: PaymentRepository&lt;br&gt;- reservationRepo: ReservationRepository&lt;br&gt;- currentUser: User&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="payment_ctrl">
+          <mxGeometry x="0" y="61" width="460" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_ctrl_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ simulatePayment(reservationId: int, method:&lt;br&gt;&amp;nbsp;&amp;nbsp;String): Payment&lt;br&gt;+ viewPayment(reservationId: int): Payment&lt;br&gt;&amp;nbsp;&amp;nbsp;[0..1]&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="payment_ctrl">
+          <mxGeometry x="0" y="141.9" width="460" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="user_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1030" width="460" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="user_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;User&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="user_ref">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="user_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="user_ref">
+          <mxGeometry x="0" y="61" width="460" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="595" y="1030" width="460" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Flight&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="flight_ref">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="flight_ref">
+          <mxGeometry x="0" y="61" width="460" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="1030" width="460" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Reservation&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="reservation_ref">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="reservation_ref">
+          <mxGeometry x="0" y="61" width="460" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="1030" width="460" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Payment&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="payment_ref">
+          <mxGeometry x="0" y="0" width="460" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="payment_ref">
+          <mxGeometry x="0" y="61" width="460" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="login_note" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Identity and role checks&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;The authenticated User is supplied to protected&lt;br&gt;  application operations.&lt;br&gt;Logout clears the active user.&lt;br&gt;Credential verification belongs in this workflow;&lt;br&gt;  password hashes are stored.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1190" width="460" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="search_note" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Required search coverage&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;Filters: origin, destination, departure date and&lt;br&gt;  airline.&lt;br&gt;Results show available seats, departure/arrival times&lt;br&gt;  and prices.&lt;br&gt;Flight schedules are available through&lt;br&gt;  viewSchedules().&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="595" y="1190" width="460" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_note" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Booking and modification rules&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;Customers access their own reservations; agents&lt;br&gt;  may manage customer bookings.&lt;br&gt;Booking time is preserved. Cancellation retains&lt;br&gt;  history and releases the seat.&lt;br&gt;Model choice: confirmed changes require the same&lt;br&gt;  fare; pending changes may reprice. Cancelled&lt;br&gt;  bookings cannot change.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="1190" width="460" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_note" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Simulation lifecycle&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;Saving SUCCESSFUL confirms the booking through a&lt;br&gt;  database trigger.&lt;br&gt;Retry: FAILED to PENDING on the same row, clearing&lt;br&gt;  date/reference.&lt;br&gt;Pending repricing synchronizes payment amount.&lt;br&gt;  Success is immutable.&lt;br&gt;Cancellation retains payment; refunds and attempt&lt;br&gt;  history are outside this model.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="1190" width="460" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_login_view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="login_view" target="login_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_login_view_label_0" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="uses_login_view">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="25" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uses_flight_search_view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="flight_search_view" target="search_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_flight_search_view_label_0" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="uses_flight_search_view">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="25" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uses_booking_view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.24;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="booking_view" target="reservation_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_booking_view_label_0" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="uses_booking_view">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="25" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uses_reservation_view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.76;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="reservation_view" target="reservation_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_reservation_view_label_0" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="uses_reservation_view">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="25" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uses_payment_view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="payment_view" target="payment_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_payment_view_label_0" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="uses_payment_view">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="25" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="domain_login_ctrl" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="login_ctrl" target="user_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="domain_login_ctrl_label_0" value="authenticates" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="domain_login_ctrl">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="88" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="domain_search_ctrl" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="search_ctrl" target="flight_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="domain_search_ctrl_label_0" value="queries" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="domain_search_ctrl">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="88" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="domain_reservation_ctrl" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="reservation_ctrl" target="reservation_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="domain_reservation_ctrl_label_0" value="creates / changes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="domain_reservation_ctrl">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="88" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="domain_payment_ctrl" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="payment_ctrl" target="payment_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="domain_payment_ctrl_label_0" value="simulates / records" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="domain_payment_ctrl">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="88" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="payment_confirms_res" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.15;exitY=1;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="payment_ctrl" target="reservation_ref">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1764" y="980" />
+              <mxPoint x="1660" y="980" />
+              <mxPoint x="1660" y="1080.15" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="payment_confirms_res_label_0" value="refreshes confirmed booking" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="payment_confirms_res">
+          <mxGeometry x="0.2" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text_0" value="01 LOGIN" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#172D42;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="134" width="104.3662109375" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="text_1" value="02 SEARCH / SCHEDULES" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#172D42;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="595" y="134" width="252.59326171875003" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="text_2" value="03 RESERVATIONS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#172D42;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="134" width="191.38330078125" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="text_3" value="04 PAYMENT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#172D42;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="134" width="136.85546875" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="text_4" value="Dashed open arrows: uses/dependency. Entity boxes on this page reference the same classes on page 1." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#52687A;fontSize=16;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1466" width="860.4375" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ENSF 614 Term Project | Based on the supplied brief, pp. 1-4 | 2 / 4" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#52687A;fontSize=13;align=left;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1512" width="2110" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flight-model-3" name="03 Management and promotions">
+    <mxGraphModel dx="2200" dy="1550" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1550" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page_header" value="Flight Reservation System | Management and promotions&lt;br&gt;&lt;span style=&quot;font-size:16px;font-weight:normal;color:#DCE7EF&quot;&gt;Final v1.0 | Administrative operations, registered customer profiles and per-customer monthly promotions&lt;/span&gt;" style="rounded=0;html=1;fillColor=#172D42;strokeColor=none;fontColor=#FFFFFF;fontSize=30;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=44;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="2200" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_view" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="190" width="660" height="141.9" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_view_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;AdminView&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F0ECFA;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="admin_view">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_view_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ displayFlightCatalog(): void&lt;br&gt;+ displayRoutesAndAircraft(): void&lt;br&gt;+ showManagementResult(): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="admin_view">
+          <mxGeometry x="0" y="61" width="660" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_management_view" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="190" width="660" height="141.9" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_management_view_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;CustomerManagementView&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F0ECFA;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="customer_management_view">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_management_view_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ displayCustomer(customer: Customer): void&lt;br&gt;+ readCustomerDetails(): void&lt;br&gt;+ showSaveResult(): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="customer_management_view">
+          <mxGeometry x="0" y="61" width="660" height="80.9" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_view" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="190" width="660" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_view_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;PromotionView&lt;/div&gt;" style="rounded=0;html=1;fillColor=#F0ECFA;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="promotion_view">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_view_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ showPromotion(promotion: Promotion): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#7B62A1;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="promotion_view">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_management_ctrl" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="445" width="660" height="371.90000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_management_ctrl_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;FlightManagementController&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E6F4EF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="flight_management_ctrl">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_management_ctrl_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- flightRepo: FlightRepository&lt;br&gt;- catalogRepo: FlightCatalogRepository&lt;br&gt;- reservationRepo: ReservationRepository&lt;br&gt;- currentUser: User&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="flight_management_ctrl">
+          <mxGeometry x="0" y="61" width="660" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_management_ctrl_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ addFlight(flight: Flight): void&lt;br&gt;+ updateFlight(flight: Flight): void&lt;br&gt;+ removeFlight(flightId: int): void&lt;br&gt;+ addAircraft(aircraft: Aircraft): void&lt;br&gt;+ updateAircraft(aircraft: Aircraft): void&lt;br&gt;+ removeAircraft(aircraftId: int): void&lt;br&gt;+ addRoute(route: Route): void&lt;br&gt;+ updateRoute(route: Route): void&lt;br&gt;+ removeRoute(routeId: int): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="flight_management_ctrl">
+          <mxGeometry x="0" y="163.2" width="660" height="208.70000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_management_ctrl" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="445" width="660" height="222.8" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_management_ctrl_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;CustomerManagementController&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E6F4EF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="customer_management_ctrl">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_management_ctrl_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- userRepo: UserRepository&lt;br&gt;- currentUser: User&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="customer_management_ctrl">
+          <mxGeometry x="0" y="61" width="660" height="59.6" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_management_ctrl_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ createCustomer(name: String, email: String, password: String):&lt;br&gt;&amp;nbsp;&amp;nbsp;Customer&lt;br&gt;+ viewCustomer(customerId: int): Customer&lt;br&gt;+ updateCustomer(customerId: int, name: String, email: String): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="customer_management_ctrl">
+          <mxGeometry x="0" y="120.6" width="660" height="102.2" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_ctrl" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="445" width="660" height="222.8" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_ctrl_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;PromotionController&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E6F4EF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="promotion_ctrl">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_ctrl_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;- promotionRepo: PromotionRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="promotion_ctrl">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_ctrl_part_1" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ getMonthlyPromotion(customerId: int, today: Date): Promotion&lt;br&gt;&amp;nbsp;&amp;nbsp;[0..1]&lt;br&gt;+ recordShown(customerId: int, promotionId: int, month: YearMonth):&lt;br&gt;&amp;nbsp;&amp;nbsp;void&lt;br&gt;- selectRandom(eligible: List&amp;lt;Promotion&amp;gt;): Promotion&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#33846C;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="promotion_ctrl">
+          <mxGeometry x="0" y="99.3" width="660" height="123.5" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_flight_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1030" width="210" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_flight_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Flight&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="managed_flight_ref">
+          <mxGeometry x="0" y="0" width="210" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_flight_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:13px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="managed_flight_ref">
+          <mxGeometry x="0" y="61" width="210" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_route_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1030" width="210" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_route_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Route&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="managed_route_ref">
+          <mxGeometry x="0" y="0" width="210" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_route_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:13px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="managed_route_ref">
+          <mxGeometry x="0" y="61" width="210" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_aircraft_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="1030" width="210" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_aircraft_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Aircraft&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="managed_aircraft_ref">
+          <mxGeometry x="0" y="0" width="210" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_aircraft_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:13px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="managed_aircraft_ref">
+          <mxGeometry x="0" y="61" width="210" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_customer_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1030" width="660" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_customer_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Customer&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="managed_customer_ref">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="managed_customer_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="managed_customer_ref">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="1010" width="300" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;Promotion&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="promotion_ref">
+          <mxGeometry x="0" y="0" width="300" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="promotion_ref">
+          <mxGeometry x="0" y="61" width="300" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="display_ref" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1820" y="1010" width="335" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="display_ref_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;CustomerPromotion&lt;/div&gt;" style="rounded=0;html=1;fillColor=#E9F3FA;strokeColor=#39799A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="display_ref">
+          <mxGeometry x="0" y="0" width="335" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="display_ref_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;Defined on domain page&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#39799A;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="display_ref">
+          <mxGeometry x="0" y="61" width="335" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_note" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Administration and referential integrity&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;All flight, schedule, route and aircraft changes require the administrator role.&lt;br&gt;removeFlight() archives referenced historical flights; it may delete&lt;br&gt;  unreferenced outdated flights.&lt;br&gt;Restrict deletion of routes/aircraft referenced by flights. Validate times,&lt;br&gt;  capacity and endpoints.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1200" width="660" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_note" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Profile operations and scope&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;Agents maintain registered customer profiles; customers can edit their own&lt;br&gt;  details.&lt;br&gt;Customer, FlightAgent and Admin share the users table, distinguished by role.&lt;br&gt;A Customer uses the inherited userId as customerId in reservations and&lt;br&gt;  display records.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1200" width="660" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_note" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Documented interpretation of requirement 3.7&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;After customer login, check customer + current UTC year/month. If already&lt;br&gt;  shown, return no promotion.&lt;br&gt;Otherwise select one date-valid offer randomly, show it, then persist the&lt;br&gt;  display record.&lt;br&gt;No eligible offer: record nothing. The first-run seed leaves display history&lt;br&gt;  empty.&lt;br&gt;First session may occur after day 1. No monthly reset or background&lt;br&gt;  scheduler is required.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="1170" width="660" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_admin_view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="admin_view" target="flight_management_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_admin_view_label_0" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="uses_admin_view">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="30" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uses_customer_management_view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="customer_management_view" target="customer_management_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_customer_management_view_label_0" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="uses_customer_management_view">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="30" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uses_promotion_view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="promotion_view" target="promotion_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses_promotion_view_label_0" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="uses_promotion_view">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="30" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manages_managed_flight_ref" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.16;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="flight_management_ctrl" target="managed_flight_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="manages_managed_route_ref" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="flight_management_ctrl" target="managed_route_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="manages_managed_aircraft_ref" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.84;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="flight_management_ctrl" target="managed_aircraft_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="manages_customer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="customer_management_ctrl" target="managed_customer_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="manages_customer_label_0" value="creates / updates" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="manages_customer">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="92" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="selects_promotion" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.23;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="promotion_ctrl" target="promotion_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="selects_promotion_label_0" value="selects" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="selects_promotion">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="-42" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="records_display" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=open;endFill=0;endSize=14;startArrow=none;exitX=0.75;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="promotion_ctrl" target="display_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="records_display_label_0" value="records display" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="records_display">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="82" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text_0" value="05 FLIGHT / CATALOG MANAGEMENT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#172D42;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="134" width="364.08935546875" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="text_1" value="06 CUSTOMER MANAGEMENT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#172D42;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="134" width="294.06396484375" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="text_2" value="07 MONTHLY PROMOTIONAL NEWS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#172D42;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="134" width="349.7705078125" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="text_3" value="Promotion discounts are offer information in this model; discount redemption is not an added booking workflow." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#52687A;fontSize=16;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1466" width="915.5" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ENSF 614 Term Project | Based on the supplied brief, pp. 1-4 | 3 / 4" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#52687A;fontSize=13;align=left;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1512" width="2110" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flight-model-4" name="04 Persistence">
+    <mxGraphModel dx="2200" dy="1760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page_header" value="Flight Reservation System | Persistence classes&lt;br&gt;&lt;span style=&quot;font-size:16px;font-weight:normal;color:#DCE7EF&quot;&gt;Final v1.0 | SQLite persistence contract | Interface implementations are the next application-development step&lt;/span&gt;" style="rounded=0;html=1;fillColor=#172D42;strokeColor=none;fontColor=#FFFFFF;fontSize=30;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=44;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="2200" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="user_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="190" width="660" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="user_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;UserRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFF3DD;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="user_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="user_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ findByEmail(email: String): User [0..1]&lt;br&gt;+ findCustomerById(id: int): Customer [0..1]&lt;br&gt;+ save(user: User): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="user_repo">
+          <mxGeometry x="0" y="61" width="660" height="204.0" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_user_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="570" width="660" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_user_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;SQLiteUserRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#EDF2F5;strokeColor=#60788B;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="sqlite_user_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_user_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;{implements all operations above}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#60788B;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="sqlite_user_repo">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="190" width="660" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;FlightRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFF3DD;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="flight_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="flight_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ search(origin: String, destination: String, date: Date, airline:&lt;br&gt;&amp;nbsp;&amp;nbsp;String): List&amp;lt;Flight&amp;gt;&lt;br&gt;+ findById(id: int): Flight [0..1]&lt;br&gt;+ findSchedules(date: Date): List&amp;lt;Flight&amp;gt;&lt;br&gt;+ save(flight: Flight): void&lt;br&gt;+ deleteUnreferenced(id: int): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="flight_repo">
+          <mxGeometry x="0" y="61" width="660" height="204.0" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_flight_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="570" width="660" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_flight_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;SQLiteFlightRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#EDF2F5;strokeColor=#60788B;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="sqlite_flight_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_flight_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;{implements all operations above}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#60788B;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="sqlite_flight_repo">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="190" width="660" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;ReservationRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFF3DD;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="reservation_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ findById(id: int): Reservation [0..1]&lt;br&gt;+ findByCustomer(customerId: int): List&amp;lt;Reservation&amp;gt;&lt;br&gt;+ findActiveByFlight(flightId: int): List&amp;lt;Reservation&amp;gt;&lt;br&gt;+ existsForFlight(flightId: int): boolean&lt;br&gt;+ save(reservation: Reservation): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="reservation_repo">
+          <mxGeometry x="0" y="61" width="660" height="204.0" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_reservation_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="570" width="660" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_reservation_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;SQLiteReservationRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#EDF2F5;strokeColor=#60788B;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="sqlite_reservation_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_reservation_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;{implements all operations above}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#60788B;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="sqlite_reservation_repo">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="855" width="660" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;PaymentRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFF3DD;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="payment_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ findByReservation(reservationId: int): Payment [0..1]&lt;br&gt;+ save(payment: Payment): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="payment_repo">
+          <mxGeometry x="0" y="61" width="660" height="224.0" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_payment_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1255" width="660" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_payment_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;SQLitePaymentRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#EDF2F5;strokeColor=#60788B;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="sqlite_payment_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_payment_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;{implements all operations above}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#60788B;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="sqlite_payment_repo">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="855" width="660" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;FlightCatalogRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFF3DD;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="catalog_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ listAirports(): List&amp;lt;Airport&amp;gt;&lt;br&gt;+ listRoutes(): List&amp;lt;Route&amp;gt;&lt;br&gt;+ listAircraft(): List&amp;lt;Aircraft&amp;gt;&lt;br&gt;+ saveRoute(route: Route): void&lt;br&gt;+ saveAircraft(aircraft: Aircraft): void&lt;br&gt;+ removeUnreferencedRoute(id: int): void&lt;br&gt;+ removeUnreferencedAircraft(id: int): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="catalog_repo">
+          <mxGeometry x="0" y="61" width="660" height="224.0" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_catalog_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1255" width="660" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_catalog_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;SQLiteFlightCatalogRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#EDF2F5;strokeColor=#60788B;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="sqlite_catalog_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_catalog_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;{implements all operations above}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#60788B;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="sqlite_catalog_repo">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="855" width="660" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;PromotionRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFF3DD;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="promotion_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="promotion_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;+ findActive(onDate: Date): List&amp;lt;Promotion&amp;gt;&lt;br&gt;+ findDisplay(customerId: int, month: YearMonth): CustomerPromotion&lt;br&gt;&amp;nbsp;&amp;nbsp;[0..1]&lt;br&gt;+ saveDisplay(record: CustomerPromotion): void&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AC803A;strokeWidth=1.6;fontColor=#172D42;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="promotion_repo">
+          <mxGeometry x="0" y="61" width="660" height="224.0" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_promotion_repo" value="" style="group;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="1255" width="660" height="99.3" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_promotion_repo_head" value="&lt;div style=&quot;font-size:13px;color:#52687A&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;&quot;&gt;SQLitePromotionRepository&lt;/div&gt;" style="rounded=0;html=1;fillColor=#EDF2F5;strokeColor=#60788B;strokeWidth=1.6;fontColor=#172D42;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="sqlite_promotion_repo">
+          <mxGeometry x="0" y="0" width="660" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_promotion_repo_part_0" value="&lt;div style=&quot;font-family:monospace;font-size:15.3px;line-height:21.3px&quot;&gt;{implements all operations above}&lt;/div&gt;" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#60788B;strokeWidth=1.6;fontColor=#52687A;align=left;verticalAlign=top;whiteSpace=wrap;spacingTop=7;spacingLeft=14;spacingRight=12;" vertex="1" parent="sqlite_promotion_repo">
+          <mxGeometry x="0" y="61" width="660" height="38.3" as="geometry" />
+        </mxCell>
+        <mxCell id="used_by_user_repo" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Used by&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:14.8px;line-height:23px;color:#52687A&quot;&gt;LoginController; CustomerManagementController;&lt;br&gt;  ReservationManagementController&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="710" width="660" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="used_by_flight_repo" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Used by&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:14.8px;line-height:23px;color:#52687A&quot;&gt;FlightSearchController; ReservationManagementController;&lt;br&gt;  FlightManagementController&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="770" y="710" width="660" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="used_by_reservation_repo" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Used by&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:14.8px;line-height:23px;color:#52687A&quot;&gt;ReservationManagementController; PaymentController; FlightManagementController&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="710" width="660" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="used_by_payment_repo" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Used by&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:14.8px;line-height:23px;color:#52687A&quot;&gt;PaymentController&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1402" width="660" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="used_by_catalog_repo" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Used by&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:14.8px;line-height:23px;color:#52687A&quot;&gt;FlightManagementController&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1402" width="660" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="used_by_promotion_repo" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Used by&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:14.8px;line-height:23px;color:#52687A&quot;&gt;PromotionController&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="1402" width="660" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="data_rules" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#172D42&quot;&gt;Persistence rules and transaction boundaries&lt;/div&gt;&lt;div style=&quot;height:10px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:23px;color:#52687A&quot;&gt;User subclasses map to users(role); customer_id references users.user_id and must identify a CUSTOMER.&lt;br&gt;CAD money uses integer cents; percentages use basis points; UTC DateTime and YearMonth use canonical text.&lt;br&gt;UNIQUE payment.reservation_id; UNIQUE customer + month; partial UNIQUE active flight + seat.&lt;br&gt;A SUCCESSFUL-payment trigger confirms the booking atomically. Refresh the reservation object after save.&lt;br&gt;Foreign keys and recursive triggers ON per connection. Share one transaction across each multi-step use case.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;fillColor=#F7F9FC;strokeColor=#CFDCE5;align=left;verticalAlign=top;spacingTop=14;spacingLeft=15;spacingRight=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1515" width="2110" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_user_repo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="sqlite_user_repo" target="user_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_user_repo_label_0" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="realizes_user_repo">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="70" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="realizes_flight_repo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="sqlite_flight_repo" target="flight_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_flight_repo_label_0" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="realizes_flight_repo">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="70" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="realizes_reservation_repo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="sqlite_reservation_repo" target="reservation_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_reservation_repo_label_0" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="realizes_reservation_repo">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="70" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="realizes_payment_repo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="sqlite_payment_repo" target="payment_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_payment_repo_label_0" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="realizes_payment_repo">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="70" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="realizes_catalog_repo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="sqlite_catalog_repo" target="catalog_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_catalog_repo_label_0" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="realizes_catalog_repo">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="70" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="realizes_promotion_repo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#526C80;strokeWidth=1.8;dashed=1;dashPattern=8 5;endArrow=block;endFill=0;endSize=14;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="sqlite_promotion_repo" target="promotion_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_promotion_repo_label_0" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;labelBackgroundColor=#FFFFFF;fontColor=#172D42;fontSize=15.5;" vertex="1" connectable="0" parent="realizes_promotion_repo">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="70" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="footer" value="ENSF 614 Term Project | Based on the supplied brief, pp. 1-4 | 4 / 4" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#52687A;fontSize=13;align=left;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1722" width="2110" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
