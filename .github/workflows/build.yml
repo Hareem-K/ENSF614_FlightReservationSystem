@@ -48,6 +48,9 @@ jobs:
         run: |
           cmake -S . -B build -A x64 "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/generate_embedded_sql.py --source database --output build/generated/EmbeddedSql.h
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Select-String -Path build/generated/EmbeddedSql.h -Pattern "FRS_MSVC_SAFE_SQL_V4" -Quiet)) { throw "MSVC-safe SQL header was not generated" }
           cmake --build build --config Release --parallel 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run C++ tests and check GUI startup
