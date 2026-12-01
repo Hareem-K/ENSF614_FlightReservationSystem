@@ -1,4 +1,5 @@
 #include "Aircraft.h"
+
 using namespace std;
 
 Aircraft::Aircraft(int id, const string& model, int capacity, const string& registrationNumber)

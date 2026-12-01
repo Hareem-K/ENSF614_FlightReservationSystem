@@ -1,3 +1,6 @@
+#ifndef ROUTE_H
+#define ROUTE_H
+
 #include <string>
 
 class Route {
@@ -16,3 +19,5 @@ class Route {
         const std::string& getOrigin() const;
         const std::string& getDestination() const;
 };
+
+#endif
