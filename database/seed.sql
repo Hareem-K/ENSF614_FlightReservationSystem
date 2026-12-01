@@ -1,80 +1,73 @@
-PRAGMA foreign_keys = ON;
+-- ENSF 614 final v1.0 demonstration seed. Run only after schema.sql in a fresh DB.
+-- Every account uses a real salted PBKDF2-HMAC-SHA256 hash (600,000 iterations).
+-- Demo credentials are in README.md; these are fictional course-project accounts.
+-- Dates are relative to the UTC setup day, keeping the sample flights usable.
+-- Amounts are CAD cents; percentages are hundredths of one percent (basis points).
+-- Aircraft are deliberately small fictional demo models so capacity tests are clear.
+-- Insert through the declared PENDING -> result lifecycle; never bypass triggers.
 
--- Users
-INSERT INTO users (username, password_hash, role, is_active, created_at) VALUES
-    ('customer1', 'HASH_customer1_demo', 'CUSTOMER', 1, '2026-09-01 10:00:00'),
-    ('customer2', 'HASH_customer2_demo', 'CUSTOMER', 1, '2026-09-05 14:30:00'),
-    ('customer3', 'HASH_customer3_demo', 'CUSTOMER', 0, '2026-09-10 09:15:00'),
-    ('agent1', 'HASH_agent1_demo', 'FLIGHT_AGENT', 1, '2026-08-20 08:00:00'),
-    ('admin1', 'HASH_admin1_demo', 'ADMIN', 1, '2026-08-15 08:00:00');
+INSERT INTO users(user_id,name,email,password_hash,role) VALUES
+    (1, 'Demo Administrator', 'admin@frs.example', 'pbkdf2_sha256$600000$xYyM/dE0pjTc/aR5monnIA==$DoeMlVuIrTymKlur1al/NoUMfUqGWh+EMcS6IbogMj0=', 'ADMIN'),
+    (2, 'Demo Flight Agent', 'agent@frs.example', 'pbkdf2_sha256$600000$DUCa4cine8jb1+QX0mU42Q==$D0cI1GYp3A1UwpXhhQrejh5G13ga9Oj6lsGJqmYKDs4=', 'FLIGHT_AGENT'),
+    (3, 'Aisha Rahman', 'customer1@frs.example', 'pbkdf2_sha256$600000$0RwYTq+k6HJC4XbcX1acNg==$2t+oSNuMQvbjy2N0q0TXnAx5PNgHxqKg7tbykRylDwo=', 'CUSTOMER'),
+    (4, 'Lucas Chen', 'customer2@frs.example', 'pbkdf2_sha256$600000$V2BycaoVR3yx1CI2P9lVKA==$4mjP4MStbnq3jvZQmbWQIbx+Gk7bUhvRjdUYEeglx4c=', 'CUSTOMER');
 
--- Customers
-INSERT INTO customers (user_id, first_name, last_name, email, phone, created_at) VALUES
-    (1, 'Aisha', 'Rahman', 'aisha.rahman@example.com', '+1-403-555-0101', '2026-09-01 10:05:00'),
-    (2, 'Lucas', 'Chen', 'lucas.chen@example.com', '+1-403-555-0102', '2026-09-05 14:35:00'),
-    (3, 'Marta', 'Silva', 'marta.silva@example.com', NULL, '2026-09-10 09:20:00'),
-    (NULL, 'Guest', 'Traveler', 'guest.traveler@example.com', '+1-403-555-0199', '2026-09-12 12:00:00');
+INSERT INTO airports(airport_id,airport_code,airport_name,city,country) VALUES
+    (1,'YYC','Calgary International Airport','Calgary','Canada'),
+    (2,'YVR','Vancouver International Airport','Vancouver','Canada'),
+    (3,'YEG','Edmonton International Airport','Edmonton','Canada'),
+    (4,'YYZ','Toronto Pearson International Airport','Toronto','Canada'),
+    (5,'DEN','Denver International Airport','Denver','United States');
 
--- Airports
-INSERT INTO airports (airport_code, name, city, country) VALUES
-    ('YYC', 'Calgary International Airport', 'Calgary', 'Canada'),
-    ('YVR', 'Vancouver International Airport', 'Vancouver', 'Canada'),
-    ('YEG', 'Edmonton International Airport', 'Edmonton', 'Canada'),
-    ('YYZ', 'Toronto Pearson International Airport', 'Toronto', 'Canada'),
-    ('DEN', 'Denver International Airport', 'Denver', 'United States'),
-    ('LHR', 'Heathrow Airport', 'London', 'United Kingdom');
+INSERT INTO aircraft(aircraft_id,model,capacity,registration_number) VALUES
+    (1,'Demo Aircraft A',6,'DEMO-A'),
+    (2,'Demo Aircraft B',8,'DEMO-B'),
+    (3,'Demo Aircraft C',12,'DEMO-C');
 
--- Aircraft
-INSERT INTO aircraft (model, registration, capacity, is_active) VALUES
-    ('Boeing 737-800', 'C-FABC', 189, 1),
-    ('Airbus A220-300', 'C-GYCD', 145, 1),
-    ('Boeing 787-9', 'C-FDRE', 290, 1),
-    ('Embraer E175', 'C-GEMU', 76, 0);
+INSERT INTO routes(route_id,origin_airport_id,destination_airport_id,distance_km,estimated_duration_minutes) VALUES
+    (1,1,2,675.0,90),
+    (2,2,1,675.0,90),
+    (3,1,4,2685.0,240),
+    (4,1,5,1228.0,150);
 
--- Routes
-INSERT INTO routes (origin_code, destination_code, distance_km) VALUES
-    ('YYC', 'YVR', 675),
-    ('YYC', 'YYZ', 2685),
-    ('YYC', 'DEN', 1228),
-    ('YVR', 'YYC', 675),
-    ('YYZ', 'LHR', 5700),
-    ('YEG', 'YVR', 1160);
+INSERT INTO flights(flight_id,flight_number,airline,route_id,aircraft_id,departure_at,arrival_at,price_cents,status) VALUES
+    (1,'FR101','Prairie Demo Air',1,1,datetime('now','start of day','+7 days','+10 hours'),datetime('now','start of day','+7 days','+11 hours','+30 minutes'),24900,'SCHEDULED'),
+    (2,'FR102','Prairie Demo Air',1,2,datetime('now','start of day','+8 days','+10 hours'),datetime('now','start of day','+8 days','+11 hours','+30 minutes'),24900,'SCHEDULED'),
+    (3,'FR201','Prairie Demo Air',3,3,datetime('now','start of day','+9 days','+10 hours'),datetime('now','start of day','+9 days','+14 hours'),42900,'SCHEDULED'),
+    (4,'FR301','Northern Demo',4,2,datetime('now','start of day','+10 days','+10 hours'),datetime('now','start of day','+10 days','+12 hours','+30 minutes'),31500,'SCHEDULED'),
+    (5,'FR401','Northern Demo',2,1,datetime('now','start of day','-7 days','+10 hours'),datetime('now','start of day','-7 days','+11 hours','+30 minutes'),23800,'SCHEDULED'),
+    (6,'FR402','Northern Demo',2,1,datetime('now','start of day','+11 days','+10 hours'),datetime('now','start of day','+11 days','+11 hours','+30 minutes'),23800,'CANCELLED'),
+    (7,'FR103','Prairie Demo Air',1,2,datetime('now','start of day','+12 days','+10 hours'),datetime('now','start of day','+12 days','+11 hours','+30 minutes'),24900,'SCHEDULED'),
+    (8,'FR104','Prairie Demo Air',1,2,datetime('now','start of day','+13 days','+10 hours'),datetime('now','start of day','+13 days','+11 hours','+30 minutes'),29900,'SCHEDULED');
 
--- Flights
-INSERT INTO flights (flight_number, route_id, aircraft_id, airline, departure_time, arrival_time, price_cents, status) VALUES
-    ('AC221', 1, 2, 'Air Canada', '2026-12-10 08:30:00', '2026-12-10 09:45:00', 24900, 'SCHEDULED'),
-    ('AC141', 2, 1, 'Air Canada', '2026-12-12 16:15:00', '2026-12-12 22:05:00', 42900, 'DELAYED'),
-    ('WS510', 3, 1, 'WestJet', '2026-12-15 11:00:00', '2026-12-15 13:20:00', 31500, 'SCHEDULED'),
-    ('AC231', 4, 2, 'Air Canada', '2026-11-20 07:45:00', '2026-11-20 09:15:00', 23800, 'COMPLETED'),
-    ('AC855', 5, 3, 'Air Canada', '2026-12-20 20:30:00', '2026-12-21 08:45:00', 112500, 'SCHEDULED'),
-    ('WS334', 6, 4, 'WestJet', '2026-12-18 14:10:00', '2026-12-18 15:35:00', 19700, 'CANCELLED');
+INSERT INTO reservations(reservation_id,customer_id,flight_id,seat_number,status,total_amount_cents,booked_at) VALUES
+    (1,3,1,'1','PENDING',24900,datetime('now','-2 days')),
+    (2,4,1,'2','PENDING',24900,datetime('now','-1 day')),
+    (3,3,3,'1','PENDING',42900,datetime('now','-2 days')),
+    (4,4,4,'1','PENDING',31500,datetime('now','-3 days')),
+    (5,3,5,'1','PENDING',23800,datetime('now','-12 days')),
+    (6,4,2,'3','PENDING',24900,datetime('now','-1 day'));
 
--- Reservations
-INSERT INTO reservations (booking_reference, customer_id, flight_id, seats, total_amount_cents, status, created_at, updated_at) VALUES
-    ('YYCAV1', 1, 1, 2, 49800, 'CONFIRMED', '2026-11-25 09:00:00', '2026-11-25 09:05:00'),
-    ('YYCAV2', 2, 2, 1, 42900, 'PENDING_PAYMENT', '2026-11-26 12:30:00', '2026-11-26 12:30:00'),
-    ('YYCAV3', 1, 3, 3, 94500, 'CONFIRMED', '2026-11-27 16:45:00', '2026-11-27 16:55:00'),
-    ('YYCAV4', 3, 4, 1, 23800, 'CANCELLED', '2026-10-30 10:10:00', '2026-11-01 13:20:00'),
-    ('YYCAV5', 4, 5, 2, 225000, 'PENDING_PAYMENT', '2026-11-28 18:25:00', '2026-11-28 18:25:00'),
-    ('YYCAV6', 2, 6, 1, 19700, 'CANCELLED', '2026-11-29 07:40:00', '2026-11-29 08:05:00');
+INSERT INTO payments(payment_id,reservation_id,amount_cents,payment_method,status) VALUES
+    (1,1,24900,'CREDIT_CARD','PENDING'),
+    (2,3,42900,'DEBIT_CARD','PENDING'),
+    (3,5,23800,'CREDIT_CARD','PENDING'),
+    (4,2,24900,'CREDIT_CARD','PENDING');
 
--- Payments
-INSERT INTO payments (reservation_id, amount_cents, payment_method, transaction_reference, status, failure_reason, created_at) VALUES
-    (1, 49800, 'CREDIT_CARD', 'TXN-20261125-0001', 'SUCCESSFUL', NULL, '2026-11-25 09:05:00'),
-    (3, 94500, 'DEBIT_CARD', 'TXN-20261127-0002', 'SUCCESSFUL', NULL, '2026-11-27 16:55:00'),
-    (2, 42900, 'CREDIT_CARD', 'TXN-20261126-0003', 'FAILED', 'Card declined', '2026-11-26 12:31:00'),
-    (4, 23800, 'PAYPAL', 'TXN-20261030-0004', 'FAILED', 'Payment authorization expired', '2026-10-30 10:12:00');
+-- The SUCCESSFUL updates automatically confirm reservations 1 and 5.
+UPDATE payments SET status='SUCCESSFUL',payment_date=datetime('now','-2 days','+1 hour'),transaction_reference='DEMO-SUCCESS-001'
+WHERE payment_id=1;
+UPDATE payments SET status='FAILED',payment_date=datetime('now','-2 days','+1 hour'),transaction_reference=NULL
+WHERE payment_id=2;
+UPDATE payments SET status='SUCCESSFUL',payment_date=datetime('now','-12 days','+1 hour'),transaction_reference='DEMO-SUCCESS-003'
+WHERE payment_id=3;
+UPDATE reservations SET status='CANCELLED' WHERE reservation_id=4;
+UPDATE flights SET status='COMPLETED' WHERE flight_id=5;
 
--- Promotions
-INSERT INTO promotions (title, description, discount_percent, valid_from, valid_until, is_active) VALUES
-    ('Holiday Escape', 'Save on selected Canadian and international flights for the December travel period.', 20, '2026-11-20', '2026-12-31', 1),
-    ('Student Fare', 'Discounted fares for students with valid identification.', 15, '2026-09-01', '2026-12-31', 1),
-    ('Winter Flash Sale', 'Limited-time winter fare promotion.', 30, '2026-12-01', '2026-12-07', 1),
-    ('Spring Preview', 'Advance savings for spring travel bookings.', 10, '2027-01-15', '2027-03-31', 0),
-    ('Autumn 2026 Sale', 'Previously active promotion for autumn travel.', 25, '2026-09-01', '2026-10-31', 0);
+INSERT INTO promotions(promotion_id,title,description,discount_basis_points,start_date,end_date) VALUES
+    (1,'Monthly Welcome','A fictional monthly travel offer for the course demonstration.',1000,date('now','start of year'),date('now','start of year','+2 years','-1 day')),
+    (2,'Student Travel','A fictional student travel promotion; offer information only.',1500,date('now','start of year'),date('now','start of year','+2 years','-1 day')),
+    (3,'Seasonal Offer','A fictional promotion valid during the setup month.',2000,date('now','start of month'),date('now','start of month','+1 month','-1 day'));
 
--- Monthly promotion display
-INSERT INTO monthly_promotion_display (year_month, promotion_id, displayed_at) VALUES
-    ('2026-11', 1, '2026-11-01 00:05:00'),
-    ('2026-12', 3, '2026-12-01 00:05:00'),
-    ('2027-01', 4, '2027-01-15 00:05:00');
+-- Intentionally no INSERT into customer_promotions.
+-- Each demo customer can receive their first monthly promotion when the GUI runs.
