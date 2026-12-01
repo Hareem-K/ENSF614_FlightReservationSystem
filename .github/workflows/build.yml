@@ -1,0 +1,82 @@
+name: Build and test C++ application
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build qt6-base-dev libsqlite3-dev libssl-dev
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 2
+      - name: Run C++ integration tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Check GUI startup
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          ./build/frs_db_tool init build/smoke.db
+          ./build/FlightReservationSystem --database build/smoke.db --smoke-test --screenshot build/login.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-build-and-login-preview
+          path: |
+            build/FlightReservationSystem
+            build/frs_db_tool
+            build/login.png
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: win64_msvc2022_64
+          cache: true
+      - name: Configure and build
+        shell: pwsh
+        run: |
+          cmake -S . -B build -A x64 "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run C++ tests and check GUI startup
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          ctest --test-dir build -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./build/Release/frs_db_tool.exe init build/smoke.db
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $process = Start-Process -FilePath ./build/Release/FlightReservationSystem.exe -ArgumentList '--database build/smoke.db --smoke-test --screenshot build/login.png' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { exit $process.ExitCode }
+      - name: Prepare Windows application folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/FlightReservationSystem | Out-Null
+          Copy-Item build/Release/FlightReservationSystem.exe,build/Release/frs_db_tool.exe dist/FlightReservationSystem/
+          Get-ChildItem build/Release/*.dll -ErrorAction SilentlyContinue | Copy-Item -Destination dist/FlightReservationSystem/
+          windeployqt --release --no-translations --no-compiler-runtime dist/FlightReservationSystem/FlightReservationSystem.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item README.md dist/FlightReservationSystem/
+          Copy-Item docs -Destination dist/FlightReservationSystem/ -Recurse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlightReservationSystem-Windows
+          path: dist/FlightReservationSystem/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-login-preview
+          path: build/login.png
