@@ -1,0 +1,62 @@
+ENSF 614 C++ core integration test results
+Date: 2026-12-01
+Platform: Debian 13 x86_64
+Compiler: g++ 14.2.0 (C++17)
+SQLite: 3.46.1; OpenSSL Crypto: 3.5.9
+This run tests the compiled core, not the Qt GUI.
+
+PASS  fresh C++ initialization matches the finalized schema and seed
+PASS  all four published passwords authenticate their role subclasses
+PASS  a failed login clears any previous session
+PASS  SQL-looking login input cannot bypass authentication
+PASS  logout prevents protected controller operations
+PASS  customer creates one pending seat and availability decreases
+PASS  customers cannot create or read another customer's bookings
+PASS  customers cannot modify cancel pay or confirm another customer's booking
+PASS  agents can book and view records for a selected customer
+PASS  administrators cannot use customer booking or payment actions
+PASS  flight search combines origin destination date and airline
+PASS  search excludes completed cancelled and past flights
+PASS  flight schedules allow viewing historical flights
+PASS  available seat list hides occupied seats and validates edit ownership
+PASS  seat collision rejects the second booking atomically
+PASS  seat labels must be canonical and within aircraft capacity
+PASS  failed simulation retries the same payment and confirms on success
+PASS  successful payments cannot be paid a second time
+PASS  pending flight change synchronizes the failed payment amount
+PASS  confirmed reservation can move to a same-fare flight
+PASS  confirmed reservation rejects different-fare flight without side effects
+PASS  same-flight seat change preserves the booked fare after a price change
+PASS  cancellation releases a seat and preserves payment history
+PASS  cancelled bookings cannot be modified or paid
+PASS  historical bookings cannot be cancelled or moved
+PASS  a customer can update their own profile and retain password login
+PASS  customer profile permissions and case-insensitive email uniqueness
+PASS  an agent creates a customer with a compatible salted password hash
+PASS  admin adds and updates a dated flight
+PASS  customer and agent cannot manage flights or aircraft
+PASS  admin catalog aircraft and route CRUD with unreferenced deletion
+PASS  referenced aircraft and routes cannot be deleted
+PASS  aircraft shrink cannot strand allocated seats
+PASS  admin cancellation does not silently discard active bookings
+PASS  outdated referenced completed flight is archived with history
+PASS  future flight cannot be removed as outdated
+PASS  promotion selection does not record a display before showing
+PASS  promotion history is per customer rather than global
+PASS  no eligible promotion creates no history record
+PASS  monthly promotion history distinguishes years and survives reopening
+PASS  promotion access cannot impersonate another customer
+PASS  confirmation includes the booked flight seat and paid amount
+PASS  forced confirmation failure rolls back the entire payment transaction
+PASS  initialization refuses to overwrite an existing database
+PASS  a missing database path does not create an empty file
+PASS  failed initialization cleans up only its newly created file
+PASS  C++ generated password hashes use random salt and verify correctly
+PASS  money parsing is exact and rejects excess precision or overflow
+PASS  UTC date validation handles leap years and invalid times
+PASS  new bookings persist across application restarts
+PASS  past unpaid holds can be cancelled so completed flights can be archived
+PASS  verification detects a missing required database trigger
+PASS  verification detects a persisted inconsistent confirmed booking
+
+53 passed, 0 failed

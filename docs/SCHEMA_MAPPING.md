@@ -71,6 +71,7 @@ These values match the final class diagram. GUI-only states are outside this dat
 - PENDING and CONFIRMED rows allocate seats. CANCELLED rows retain history and release their allocations.
 - A partial unique index prevents two active reservations for the same flight and seat. Combined with the allowed seat range, it prevents overbooking.
 - A seat label can be reused by a new reservation after cancellation; the old row remains.
+- An unpaid PENDING hold may be cancelled after departure so historical holds can be resolved. A CONFIRMED booking can only be cancelled or moved while its current flight is scheduled and still in the future.
 - A cancelled reservation is terminal. Its flight, seat, customer, booked time and amount cannot be changed. Cancelling again without changing details is harmless.
 - `booked_at` and the reservation's customer/identity are immutable.
 - Creating or moving a booking requires a SCHEDULED flight. The application also filters out departures in the past; no wall-clock check prevents loading legitimate historical fixtures.
@@ -111,21 +112,46 @@ The database enforces customer identity, date eligibility, the matching year/mon
 | FlightCatalogRepository | `airports`, `routes`, `aircraft` |
 | PromotionRepository | `promotions`, `customer_promotions` |
 
-Concrete SQLite repositories are planned implementation classes in the final diagram. The current package supplies the database and setup/verification utilities, not the Java/C++ GUI or repository implementations.
+All six concrete SQLite repositories are implemented in `src/repositories/SQLiteRepositories.cpp`. Controllers are in `src/controllers/Controllers.cpp`, and the Qt boundary classes are in `src/ui/Views.cpp`. See `docs/VALIDATION.md` for the distinction between compiled/tested core behavior and the GUI build still requiring a configured Qt environment. Python is not an application runtime dependency.
 
 ## 8. Connection and deletion contract
 
-Before transactions on each application connection, enable `PRAGMA foreign_keys=ON` and `PRAGMA recursive_triggers=ON`. Use parameterized SQL. Check that the intended database file exists; the helper's `mode=rw` prevents accidental creation at a wrong path. Do not use `INSERT OR REPLACE` for persisted entities.
+Before transactions on each application connection, enable `PRAGMA foreign_keys=ON` and `PRAGMA recursive_triggers=ON`. Use parameterized SQL. The Database class opens existing files with READWRITE and without CREATE, preventing accidental empty files at incorrect paths. Initialization is an explicit, exclusive operation that refuses existing files. Do not use `INSERT OR REPLACE` for persisted entities.
 
 Reservation, payment and customer-promotion histories cannot be deleted. Foreign keys protect referenced users, flights, routes, aircraft, airports and promotions. Cancel a flight's active reservations before setting the flight CANCELLED. A COMPLETED flight may be ARCHIVED with confirmed historical bookings after pending holds are resolved. Unreferenced flights may be removed. These are state-preserving operations, not cascading history deletion.
 
-## 9. What remains application behavior
+## 9. Implemented application responsibilities
 
-Database invariants do not identify the person operating a GUI. Controllers must check the active role and ownership, validate inputs, verify password hashes, apply UTC display/search conventions, choose promotions randomly, display confirmations, and coordinate transactions. Those implementation tasks can follow this finalized database/class contract without changing its core model.
+Database invariants do not identify the person operating a GUI. Controllers must check the active role and ownership, validate inputs, verify password hashes, apply UTC display/search conventions, choose promotions randomly, display confirmations, and coordinate transactions. These responsibilities are implemented in the controllers and Qt boundary source. They preserve the finalized database rules; the GUI build must still be validated on a configured desktop environment.
 
 ## 10. Password interoperability
 
-The seed hashes use `pbkdf2_sha256$600000$base64_salt$base64_key`: UTF-8 password bytes, PBKDF2-HMAC-SHA256, a 16-byte random salt, a 32-byte derived key and standard Base64 encoding. `tools/auth.py` and `tools/check_demo_login.py` provide the executable reference. In Java, the corresponding algorithm is `PBKDF2WithHmacSHA256` with 600000 iterations and a 256-bit result; read the salt and iteration count from the encoded value and compare derived bytes without ordinary string equality. Implement the same contract in whichever application language the team chooses.
+The seed hashes use `pbkdf2_sha256$600000$base64_salt$base64_key`: UTF-8 password bytes, PBKDF2-HMAC-SHA256, a 16-byte random salt, a 32-byte derived key and standard Base64 encoding. `src/infrastructure/PasswordHasher.cpp` implements the format with OpenSSL Crypto: it reads the encoded algorithm, iteration count and Base64 salt, derives 32 bytes from UTF-8 password bytes, and compares them using `CRYPTO_memcmp`. New hashes use `RAND_bytes` for their salt. The C++ integration tests verify all four existing demo hashes and generated hashes.
+
+## 11. C++ implementation mapping
+
+The diagram uses language-neutral UML types. Implement its classes and relationships in C++; the SQLite schema remains version 1.
+
+| UML concept | C++ mapping for this project |
+|---|---|
+| `String` | `std::string` |
+| `boolean` | `bool` |
+| `List<T>` | `std::vector<T>` for value types; use suitable owning pointers for polymorphic objects |
+| Persisted identifiers | `std::int64_t` to match SQLite's signed 64-bit integer identifiers |
+| Monetary `Decimal` | A `Money` value type backed by `std::int64_t` CAD cents |
+| Percentage `Decimal` | An integer number of basis points |
+| Status enums | `enum class`, converted explicitly to/from the exact persisted strings in Section 3 |
+| Optional scalar values | `std::optional<T>` (this implementation uses C++17) |
+| `Date`, `DateTime`, `YearMonth` | Validated value types serialized in the canonical formats in Section 2 |
+| Abstract `User` and repository interfaces | C++ abstract classes with pure virtual operations and virtual destructors |
+
+Use references or appropriate smart pointers when handling polymorphic User objects so Customer, FlightAgent and Admin behavior is preserved. The UML `Decimal` label describes an exact amount; it is not a request to store money using binary floating point.
+
+The C++ application must link to SQLite **3.37 or newer** because the database uses STRICT tables. Checking Python's SQLite version only checks the maintenance utilities' library. Check the C++ application's SQLite library separately. This implementation calls SQLite's public C interface through a C++ RAII Database/Statement wrapper. The UI uses Qt Widgets; it does not execute SQL.
+
+Repositories should use prepared statements with bound parameters, release statements/connections reliably, and follow the per-connection settings and transaction rules in Sections 5 and 8. The existing `.db` file, SQL scripts, seed accounts and payment-confirmation behavior are shared by both the maintenance tools and the future C++ application.
+
+For GitHub, keep `include/`, `src/`, `tests/`, `resources/`, `database/*.sql`, `diagrams/`, `docs/`, `scripts/`, `CMakeLists.txt`, `vcpkg.json`, the workflow, README and ignore rules. The C++ files and build configuration are supplied in this implementation package. Working databases and build outputs remain local.
 
 ## Official technical references
 
@@ -134,3 +160,4 @@ The seed hashes use `pbkdf2_sha256$600000$base64_salt$base64_key`: UTF-8 passwor
 - SQLite partial indexes: https://www.sqlite.org/partialindex.html
 - SQLite transactions: https://www.sqlite.org/lang_transaction.html
 - OWASP password storage guidance: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- SQLite C/C++ interface: https://www.sqlite.org/cintro.html

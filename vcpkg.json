@@ -1,0 +1,6 @@
+{
+  "name": "ensf614-flight-reservation-system",
+  "version-string": "1.0.0",
+  "description": "SQLite and password hashing dependencies for the C++ desktop application",
+  "dependencies": ["sqlite3", "openssl"]
+}

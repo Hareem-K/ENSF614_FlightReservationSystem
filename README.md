@@ -1,139 +1,181 @@
-# ENSF 614 - Flight Reservation System
+# Flight Reservation System — ENSF 614
 
-## Final database and class-diagram baseline
+A standalone C++17 desktop application for customers, flight agents, and administrators. The project uses a Qt Widgets interface, a layered C++ core, and a local SQLite database. Payments are simulated.
 
-This package implements the agreed class model in SQLite. Use its schema, sample data, and class diagram together as version 1 of the project design. The earlier team SQL is not an input to this database.
+## Current implementation and verification status
 
-The package contains database utilities and a tested data model. The course GUI and its Java/C++ controllers remain application work to implement against this baseline.
+| Component | Status in this package |
+|---|---|
+| Domain classes, controllers, six SQLite repositories, database setup, and password verification | Implemented; compiled and tested in Linux against real SQLite 3.46.1 and OpenSSL 3.5.9. |
+| Automated C++ integration tests | All 53 tests passed in the local C++ test executable. See [validation results](docs/VALIDATION.md) for the recorded run and its limits. |
+| Qt Widgets interface | Source implemented. A Qt build and interactive GUI verification are still required. |
+| Windows executable and deployment folder | Must be produced by the supplied Windows build workflow or a local Windows build. A tested Windows GUI executable is not included in this source package. |
+| GitHub Actions workflow | Supplied for Linux and Windows builds, tests, and GUI startup checks. It has not been executed remotely as part of this delivery. |
 
-## Open the database immediately
+The available development environment lacked Qt development headers and CMake, and its package mirror could not supply them. The core was compiled directly with the available C++ compiler. This does not establish that the Qt interface or Windows deployment has passed compilation or runtime testing.
 
-1. Extract the entire ZIP to a local folder on your PC.
-2. Install [DB Browser for SQLite](https://sqlitebrowser.org/dl/) for your operating system.
-3. Choose **Open Database** and open `database/flights.db` from the extracted folder.
-4. Use **Database Structure** to inspect the model and **Browse Data** to inspect records.
-5. Use **Execute SQL** to run individual examples from `database/queries.sql`.
+**For a Windows beginner, start with [Windows setup and running instructions](docs/WINDOWS_SETUP.md).** The GitHub Actions route avoids installing a full compiler toolchain on your own computer, if your repository permits Actions and its dependency downloads succeed.
 
-The shipped database is already populated. Do not run setup again just to open it. SQLite uses a local file, so there is no separate database server, port, or database-engine login to configure. Demo application accounts are listed below. [1, 2]
+## What each role can do
 
-The initial demo contains **9 application tables and 37 records**: 4 users, 5 airports, 3 aircraft, 4 routes, 8 flights, 6 reservations, 4 payments, and 3 promotions. `customer_promotions` starts empty so both demo customers can receive their first monthly promotion. These counts describe a fresh seed; normal application use changes them.
+| Role | Implemented workflows |
+|---|---|
+| Customer | Search by origin, destination, departure date, and airline; inspect flight details and schedules; book one seat; view booking history; modify eligible bookings; cancel bookings; simulate and retry payment; view/copy/save booking confirmations; update their own profile; receive a monthly promotion. |
+| Flight agent | Search flights and view schedules; create and manage bookings for customers; simulate customer payments; view confirmations; create and update customer profiles. |
+| Administrator | Add and update flights and schedules; remove eligible outdated flights; manage routes and aircraft. Referenced historical flights are archived where the model permits it. |
 
-## Verify the shipped database
+Authorization is enforced by controllers as well as by the available interface actions. Customers cannot access another customer's bookings or profile.
 
-The utilities need Python 3.10 or newer with SQLite 3.37 or newer. They use Python's standard library; no `pip install` is needed. The SQLite minimum is required by the schema's `STRICT` tables. [3]
+## Demo accounts
 
-Open a terminal in the extracted package folder, the folder containing this README.
+These are fictional demonstration accounts created by the supplied seed script.
 
-**Windows:**
-
-```text
-py tools/verify_database.py
-py tools/check_demo_login.py --verify-demo-accounts
-py -m unittest discover -s tests -v
-```
-
-**macOS or Linux:**
-
-```text
-python3 tools/verify_database.py
-python3 tools/check_demo_login.py --verify-demo-accounts
-python3 -m unittest discover -s tests -v
-```
-
-The tests use isolated databases. They are intended to verify the rules without changing your working database.
-
-## Create the database from source
-
-Use this when a GitHub clone does not include `database/flights.db`.
-
-**Windows:**
-
-```text
-py tools/setup_database.py
-py tools/verify_database.py
-```
-
-**macOS or Linux:**
-
-```text
-python3 tools/setup_database.py
-python3 tools/verify_database.py
-```
-
-Setup creates `database/flights.db` using `database/schema.sql` and `database/seed.sql`. It refuses to overwrite an existing database. To make an additional fresh demo database, choose a new filename:
-
-```text
-py tools/setup_database.py --output database/flights_fresh.db
-py tools/verify_database.py --database database/flights_fresh.db
-```
-
-On macOS/Linux, replace `py` with `python3`. Default paths are resolved from the package location; explicit relative `--output` and `--database` paths are resolved from the current terminal directory. Seed flight and promotion dates are relative to the UTC date on which setup runs. The scenarios and identifiers remain the same, while their dates roll forward when rebuilt.
-
-## Demo application accounts
-
-| Role | Email | Demo password |
-| --- | --- | --- |
+| Role | Email | Password |
+|---|---|---|
 | Administrator | `admin@frs.example` | `AdminDemo!614` |
 | Flight agent | `agent@frs.example` | `AgentDemo!614` |
-| Customer | `customer1@frs.example` | `CustomerDemo!614` |
-| Customer | `customer2@frs.example` | `CustomerDemo!614` |
+| Customer — Aisha | `customer1@frs.example` | `CustomerDemo!614` |
+| Customer — Lucas | `customer2@frs.example` | `CustomerDemo!614` |
 
-These are deliberately published demonstration accounts. The database stores salted password hashes. `tools/check_demo_login.py` checks a supplied email/password against those hashes; it is a database utility, not the future GUI login screen. Run it without arguments for an interactive check.
+Passwords are verified against salted PBKDF2-HMAC-SHA256 hashes. The demo password values above are intentionally documented for the course demonstration.
 
-## Model decisions
+## First run after a successful GUI build
 
-| Topic | Final rule |
-| --- | --- |
-| Reservation | One customer, one scheduled flight, and one named seat. |
-| Seat labels | Numeric strings from `1` through aircraft capacity. |
-| Seat allocation | `PENDING` and `CONFIRMED` reserve the seat; `CANCELLED` releases it. |
-| Payment | At most one mutable payment record per reservation. Failed retries reuse that record. |
-| Successful payment | The database trigger confirms the reservation in the successful payment operation; the application does not issue a separate confirmation update. |
-| Modification | Pending bookings may reprice; confirmed flight changes require the same fare. |
-| History | Cancellation preserves booking and payment records. |
-| Promotion | One eligible randomly selected promotion per customer per calendar month. |
-| Account mapping | `User`, `Customer`, `FlightAgent`, and `Admin` map to one `users` table with a role discriminator. |
-| Money | One project currency, CAD. Domain decimal amounts are stored as integer CAD cents. |
-| Percentages | Domain decimal percentages are stored as integer basis points; `2000` represents `20.00%`. |
-| Timestamps | UTC text in `YYYY-MM-DD HH:MM:SS` format. |
+1. Run `FlightReservationSystem.exe` on Windows, or `FlightReservationSystem` on Linux, from its properly deployed application folder.
+2. The application creates its own demonstration database on first normal launch, using the schema and seed embedded in the executable.
+3. Sign in with one of the accounts above.
+4. For a first customer test, leave the departure-date filter disabled, search for flights, select a result, and book an available numeric seat.
+5. Open **Bookings**, choose the pending reservation, and simulate a successful or failed payment. A successful payment confirms the booking; a failed one can be retried.
+6. Use the **Help** menu to see the actual database file location.
 
-See [the schema mapping](docs/SCHEMA_MAPPING.md) for the class-to-table and field mapping.
+Seed flight dates are relative to the day a new database is initialized. Most sample departures are seven to thirteen days later; one completed and one cancelled flight are included for history and status demonstrations. Existing databases retain their dates and records when the application restarts.
 
-## Package contents
+## Where the database is stored
 
-| Location | Purpose |
-| --- | --- |
-| `database/schema.sql` | Tables, indexes, views, and database rules. |
-| `database/seed.sql` | Repeatable initial demonstration scenarios. |
-| `database/flights.db` | Populated SQLite file included in the shared ZIP. |
-| `database/queries.sql` | Queries for inspecting the model and sample data. |
-| `tools/` | Setup, verification, login checking, and backup utilities. |
-| `tests/test_database.py` | Acceptance tests for database behavior. |
-| `diagrams/Flight_Reservation_System_Final.drawio` | Editable class diagram. |
-| `diagrams/Flight_Reservation_System_Final.pdf` | PDF version of the class diagram. |
-| `docs/TEAM_SETUP.md` | Complete teammate setup and sharing instructions. |
-| `docs/SQLite_Team_Setup_Guide.pdf` | Portable PDF setup guide. |
-| `docs/SCHEMA_MAPPING.md` | Implementation mapping and model rules. |
+The default database is `flights.db` in Qt's per-user application-data location for organization `ENSF614` and application `FlightReservationSystem`. On Windows this will normally be below the user's local application-data directory. **Use the path displayed in Help as the authoritative location.**
 
-## Share with teammates
+The default file is not automatically the `database/flights.db` file in a source checkout. Each user/computer gets its own local database. To open a particular existing file, supply `--database`.
 
-Send the complete finalized ZIP for a quick start, or share a GitHub repository containing the source files. Each teammate works with their own local database. Commit the schema, seed, tools, tests, diagrams, and documentation. The supplied `.gitignore` excludes working database files and SQLite sidecar files from normal commits.
+To keep a backup, close the application before copying its database file. To try a fresh demonstration without overwriting existing work, initialize a different filename and open that file explicitly.
 
-For a snapshot of your current working data, use the backup utility and share the resulting file:
+### GUI command-line options
 
-```text
-py tools/backup_database.py --output database/flights_share.db
-py tools/verify_database.py --database database/flights_share.db
+Run these examples in PowerShell from the deployed application folder:
+
+```powershell
+.\FlightReservationSystem.exe --database "C:\FRS-Demo\flights.db"
+.\FlightReservationSystem.exe --init "C:\FRS-Demo\new_demo.db"
+.\FlightReservationSystem.exe --database "C:\FRS-Demo\new_demo.db" --verify
 ```
 
-The utility uses SQLite's backup mechanism and refuses to overwrite an existing destination. This produces a complete database snapshot rather than depending on a file copy while the application is writing. [4]
+`--init` creates a new database and exits. It refuses to overwrite an existing file. `--database` opens an existing file and refuses to create an empty file at a mistyped path. `--verify` checks the selected/default database and exits; it does not initialize a missing default database.
 
-Full steps, platform differences, and troubleshooting are in [TEAM_SETUP.md](docs/TEAM_SETUP.md).
+The build workflow uses the following brief login-window check:
 
-## Official references
+```powershell
+.\FlightReservationSystem.exe --database "C:\FRS-Demo\new_demo.db" --smoke-test --screenshot "login.png"
+```
 
-1. DB Browser for SQLite: https://sqlitebrowser.org/ and https://sqlitebrowser.org/dl/
-2. SQLite local-file architecture: https://www.sqlite.org/serverless.html
-3. SQLite `STRICT` tables and version compatibility: https://www.sqlite.org/stricttables.html
-4. SQLite backup mechanism: https://www.sqlite.org/backup.html
+This opens the login window briefly, optionally saves a PNG, and exits. It is a startup check, not a replacement for exercising all screens.
 
+### C++ database maintenance tool
+
+`frs_db_tool` is a separate compiled C++ utility. It does not require Python, a database server, or the GUI. On Windows, run it with the DLLs supplied by the deployment folder:
+
+```powershell
+.\frs_db_tool.exe init "C:\FRS-Demo\another_demo.db"
+.\frs_db_tool.exe verify "C:\FRS-Demo\another_demo.db"
+.\frs_db_tool.exe list-flights "C:\FRS-Demo\another_demo.db"
+```
+
+The Linux executable uses the same arguments without the `.exe` suffix. A compiled Linux maintenance utility, where supplied, is not a Windows executable or a GUI application.
+
+## Build requirements
+
+| Dependency | Requirement |
+|---|---|
+| Compiler | C++17; the Windows recipe uses Visual Studio 2022 MSVC x64. |
+| CMake | 3.21 or newer. |
+| Qt | Qt 6 preferred; the CMake project also supports Qt 5.15 or newer. The supplied Windows script and workflow use Qt 6, with workflow version 6.8.3. |
+| SQLite | 3.37 or newer, including the development package for a normal CMake build. |
+| OpenSSL | Development package providing `OpenSSL::Crypto`. |
+
+The Windows setup guide covers Qt, Visual Studio, and vcpkg. `vcpkg.json` declares SQLite and OpenSSL; Qt is supplied separately by the chosen desktop kit.
+
+On a system where the required compiler and development packages are already installed:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 2
+ctest --test-dir build --output-on-failure
+```
+
+If Qt is installed in a custom location, supply its kit directory with `-DCMAKE_PREFIX_PATH`. For Visual Studio's multi-configuration generator, use `--config Release` when building and `-C Release` when running CTest; see the Windows guide for exact commands.
+
+To build only the core, maintenance utility, and tests on a computer without Qt:
+
+```sh
+cmake -S . -B build-core -DFRS_BUILD_GUI=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build build-core --parallel 2
+ctest --test-dir build-core --output-on-failure
+```
+
+The core-only build does not create the GUI required by the project brief.
+
+CTest registers the integration executable as one test target; that executable runs the 53 individual test cases. GUI startup checks are separate workflow steps. A manual walkthrough remains necessary for screen layout and interactive behavior.
+
+## Architecture and source layout
+
+| Path | Purpose |
+|---|---|
+| `include/frs/domain/`, `src/domain/` | Domain objects, statuses, money, and validation helpers. |
+| `include/frs/controllers/`, `src/controllers/` | Login, search, bookings, payments, customers, administration, and promotions. |
+| `include/frs/repositories/`, `src/repositories/` | Six repository interfaces and concrete SQLite implementations. |
+| `include/frs/infrastructure/`, `src/infrastructure/` | SQLite connection/statement RAII, transactions, integrity checks, and password hashing. |
+| `include/frs/ui/`, `src/ui/` | Qt Widgets boundaries and the main application window. |
+| `include/frs/ApplicationServices.h` | Constructs and connects repositories, controllers, shared session, and database. |
+| `src/main.cpp` | GUI startup, per-user database, and command-line options. |
+| `src/cli.cpp` | C++ database maintenance utility. |
+| `database/` | Final schema, demonstration seed, and useful SQL queries. |
+| `resources/EmbeddedSql.h.in` | Embeds the schema and seed during CMake configuration. |
+| `tests/integration_tests.cpp` | Automated tests using isolated temporary databases. |
+| `diagrams/` | Editable draw.io class diagram, PDF, and domain preview. |
+| `docs/` | Windows setup, schema mapping, validation results, and third-party information. |
+| `scripts/` | Windows build and deployment helpers. |
+| `.github/workflows/build.yml` | Linux/Windows builds, tests, startup checks, and artifact packaging. |
+
+The database uses the finalized class model: user subclasses are stored in one `users` table distinguished by role, each reservation represents one seat, and each reservation has at most one mutable simulated payment record. See [schema mapping](docs/SCHEMA_MAPPING.md) for field mappings.
+
+## Model rules and scope
+
+- All displayed/stored timestamps use UTC. Money is CAD, stored as integer cents. Percentage values use integer basis points.
+- Seats use canonical numeric labels from `1` through aircraft capacity. A reservation belongs to one customer and one dated flight.
+- Pending and confirmed reservations hold seats. Cancelling a reservation releases its seat and preserves its history.
+- New reservations and new payment records start pending. Payment success and reservation confirmation are committed atomically.
+- A failed payment retry reuses the same payment record. Successful payments are immutable; separate attempt history is not modeled.
+- A pending booking can be repriced when modified. A confirmed booking can move to another flight only at the same fare. A seat-only change on its existing flight preserves the paid total.
+- Monthly promotions are selected randomly from eligible offers on the customer's first eligible login that month, then recorded once per customer and year/month. Opening later than day one is supported. Promotion validity and display history are separate.
+- The project does not process real payments, issue refunds, redeem promotion discounts, model multi-leg itineraries, or synchronize databases across computers.
+- Database IDs are generated by SQLite. Foreign keys, triggers, uniqueness constraints, and controller transactions protect the model's invariants.
+
+## What the team should commit to GitHub
+
+Commit the project contents at the repository root, so `CMakeLists.txt` and `.github/workflows/build.yml` are in their expected locations. Include `include/`, `src/`, `resources/`, `database/*.sql`, `tests/`, `docs/`, `diagrams/`, `scripts/`, `vcpkg.json`, and the supplied repository configuration files.
+
+Build outputs, local databases, SQLite journal/WAL files, per-user IDE settings, and downloaded dependency folders should remain outside source control. Each teammate can initialize a fresh local database from the same embedded schema and seed.
+
+After the source is pushed, inspect the **Build and test C++ application** workflow. A Windows application download is available only after its Windows build and packaging steps succeed. The expected artifact name is **FlightReservationSystem-Windows**. This workflow has not already been run for you.
+
+Before the final course demonstration, complete a GUI walkthrough on the target Windows machine: sign in as all three roles; book, pay, retry, modify, and cancel; verify persistence after restarting; check monthly promotion suppression; and test the complete deployed folder on a second Windows computer. Keep the resulting build/test evidence with the team's submission material.
+
+## Supporting documents
+
+- [Windows setup and running guide](docs/WINDOWS_SETUP.md)
+- [Recorded validation and remaining checks](docs/VALIDATION.md)
+- [Schema-to-class mapping](docs/SCHEMA_MAPPING.md)
+- [Implementation mapping](docs/IMPLEMENTATION_MAP.md)
+- [Manual GUI acceptance checks](docs/MANUAL_TESTS.md)
+- [Third-party dependencies](docs/THIRD_PARTY.md)
+- [Editable class diagram](diagrams/Flight_Reservation_System_Final.drawio)
+
+Official setup references: [GitHub workflow artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts), [vcpkg CMake integration](https://learn.microsoft.com/en-us/vcpkg/users/buildsystems/cmake-integration), and [Qt Windows deployment](https://doc.qt.io/qt-6/windows-deployment.html).

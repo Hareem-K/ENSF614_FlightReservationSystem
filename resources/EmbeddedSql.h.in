@@ -1,0 +1,5 @@
+#pragma once
+namespace frs::embedded {
+inline constexpr const char* schema=R"FRS_SQL(@FRS_SCHEMA_SQL@)FRS_SQL";
+inline constexpr const char* seed=R"FRS_SQL(@FRS_SEED_SQL@)FRS_SQL";
+}
