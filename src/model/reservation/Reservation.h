@@ -2,26 +2,26 @@
 #define RESERVATION_H
 
 #include "DateTime.h"
-#include "PaymentStatus.h"
+#include "Flight.h"
+#include "ReservationStatus.h"
 
 #include <string>
 using namespace std;
 
 class Reservation {
 public:
-    Reservation(int paymentId, const DateTime& paymentDate, double amount, const string& paymentMethod, PaymentStatus status, const string& transactionReference);
+    Reservation(int reservationId, const DateTime& bookedAt, ReservationStatus status, double totalAmount, const string& seatNumber);
 
-    void beginRetry(double amount); 
-    void markSuccessful(const string& reference);
-    void markFailed();
+    void confirm();
+    void cancel();
+    void changeFlightAndSeat(Flight flight, const string& seat, double newTotal);
 
 private:
-    int paymentId;
-    const DateTime paymentDate;
-    double amount;
-    const string paymentMethod;
-    PaymentStatus status;
-    const string transactionReference;
+    int reservationId;
+    const DateTime bookedAt;
+    ReservationStatus status;
+    double totalAmount;
+    string seatNumber;
 };
 
 #endif

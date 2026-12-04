@@ -1,16 +1,31 @@
 #include "Reservation.h"
 
-Reservation::Reservation(int paymentId, const DateTime& paymentDate, double amount, const string& paymentMethod, PaymentStatus status, const string& transactionReference)
-    : paymentId(paymentId), paymentDate(paymentDate), amount(amount), paymentMethod(paymentMethod), status(status), transactionReference(transactionReference) {}
+#include <cmath>
+#include <stdexcept>
 
-void beginRetry(double amount) {
+Reservation::Reservation(int reservationId, const DateTime& bookedAt, ReservationStatus status, double totalAmount, const string& seatNumber)
+    : reservationId(reservationId), bookedAt(bookedAt), status(status), totalAmount(totalAmount), seatNumber(seatNumber) {
+    if (reservationId <= 0) {
+        throw invalid_argument("Reservation ID must be positive");
+    }
+    if (!std::isfinite(totalAmount) || totalAmount < 0) {
+        throw invalid_argument("Reservation total must be non-negative");
+    }
+
+    const long long parsedSeatNumber = std::stoll(seatNumber);
+    if (parsedSeatNumber <= 0 || std::to_string(parsedSeatNumber) != seatNumber) {
+        throw invalid_argument("Seat number must be a positive integer");
+    }
+}
+
+void Reservation::confirm() {
     //TODO
 }
 
-void markSuccessful(const string& reference) {
+void Reservation::cancel() {
     //TODO
 }
 
-void markFailed() {
+void Reservation::changeFlightAndSeat(Flight flight, const string& seat, double newTotal) {
     //TODO
 }
