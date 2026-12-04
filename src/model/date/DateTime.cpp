@@ -27,3 +27,25 @@ int DateTime::getSecond() const {
     return second;
 }
 
+bool DateTime::operator>(const DateTime& other) const {
+    if (date < other.date) {
+        return false;
+    }
+    if (other.date < date) {
+        return true;
+    }
+    if (hour != other.hour) {
+        return hour > other.hour;
+    }
+    if (minute != other.minute) {
+        return minute > other.minute;
+    }
+    return second > other.second;
+}
+
+bool DateTime::operator==(const DateTime& other) const {
+    return !(date < other.date) && !(other.date < date) &&
+           hour == other.hour &&
+           minute == other.minute &&
+           second == other.second;
+}

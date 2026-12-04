@@ -14,6 +14,8 @@ public:
     int getDay() const;
     string toString() const;
 
+    bool operator==(const Date& other) const;
+    bool operator>(const Date& other) const;
     bool operator<(const Date& other) const;
     bool operator<=(const Date& other) const;
 

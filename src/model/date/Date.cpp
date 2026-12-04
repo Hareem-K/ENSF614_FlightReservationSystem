@@ -54,6 +54,14 @@ string Date::toString() const {
     return dateString.str();
 }
 
+bool Date::operator==(const Date& other) const {
+    return year == other.year && month == other.month && day == other.day;
+}
+
+bool Date::operator>(const Date& other) const {
+    return other < *this;
+}
+
 bool Date::operator<(const Date& other) const {
     if (year != other.year) {
         return year < other.year;

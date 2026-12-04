@@ -13,6 +13,9 @@ class DateTime {
         int getMinute() const;
         int getSecond() const;
 
+        bool operator>(const DateTime& other) const;
+        bool operator==(const DateTime& other) const;
+
         std::string toString() const;
 
     private:
